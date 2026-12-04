@@ -91,6 +91,7 @@ select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 input,textarea{width:100%;font:16px/1.5 Archivo,sans-serif;color:var(--ink);background:var(--fld);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
 textarea{min-height:160px;resize:vertical;font-size:15px}
+input.need{border:2px solid var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(--y) 30%,transparent)}
 .sem{border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:14px}
 .sh{display:flex;gap:10px;align-items:center;margin-bottom:10px}.sh input{font-weight:800}
 .x{background:var(--fld);color:var(--ink);padding:0 14px;flex:none}
@@ -413,7 +414,7 @@ function update(){const r=compute(data),s=r.sys,hint=s.type==='avg'?'end each li
   $('lc').textContent=r.cwa==null?'–':f2(r.cwa);$('lk').textContent=r.cwa==null?'Add some courses':klass(r.cwa,s);
   $('l1').textContent=r.all.length;$('l2').textContent=r.C;$('l3').textContent=r.used.length;
   $('myCode').value=r.all.length>=3?blendCode(r):'Add 3+ courses to get your code';save()}
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f){data.sems[+t.dataset.i][t.dataset.f]=t.value;update()}else if(t.id==='nm'){data.name=t.value;update()}else if(t.id==='pg'){data.prog=t.value;update()}});
+document.addEventListener('input',e=>{const t=e.target;t.classList&&t.classList.remove('need');if(t.dataset.f){data.sems[+t.dataset.i][t.dataset.f]=t.value;update()}else if(t.id==='nm'){data.name=t.value;update()}else if(t.id==='pg'){data.prog=t.value;update()}});
 document.addEventListener('change',e=>{if(e.target.id==='uni'||e.target.id==='uniH'){data.uni=e.target.value;renderSems()}});
 $('sems').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null){data.sems.splice(+i,1);renderSems()}});
 $('addSem').onclick=()=>{const n=data.sems.length;data.sems.push({label:`Year ${Math.floor(n/2)+1} · Sem ${n%2+1}`,text:''});renderSems();document.querySelector(`textarea[data-i="${n}"]`).focus()};
@@ -469,10 +470,17 @@ let lastRemoved=0;
 function applyJson(j){const sems=(j.semesters||[]).map((x,i)=>({label:String(x.label||`Semester ${i+1}`).slice(0,40),
     text:(x.courses||[]).filter(c=>+c.credits>0&&((c.score!=null&&+c.score>=0&&+c.score<=100)||/^[A-Fa-f][+-]?$/.test(String(c.grade||'').trim()))).map(c=>`${[c.code,c.title].filter(Boolean).join(' ').replace(/[\n,]/g,' ')}, ${+c.credits}, ${c.score!=null&&c.score!==''?+c.score:String(c.grade).trim().toUpperCase()}`).join('\n')})).filter(x=>x.text);
   if(!sems.length)throw{message:'no courses'};
-  const dd=dedupe(sems);lastRemoved=dd.removed;data.sems=dd.sems;if(j.name&&!data.name)data.name=String(j.name).slice(0,40);if(j.programme)data.prog=String(j.programme).slice(0,80);return data.sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
+  const dd=dedupe(sems);lastRemoved=dd.removed;data.sems=dd.sems;if(j.name&&!data.name)data.name=String(j.name).slice(0,40);if(j.programme){progFound=true;data.prog=String(j.programme).slice(0,80);}return data.sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
+function detectProg(text){const L=text.split('\n').map(l=>l.replace(/\s+/g,' ').trim());
+  for(const l of L){const m=l.match(/^(?:programme|program|course of study|degree programme|degree)\s*(?:of study)?\s*[:\-–]\s*(.{3,80})$/i);if(m)return m[1].replace(/\s*(level|year|semester|student id|index).*$/i,'').trim()}
+  for(const l of L){const m=l.match(/\b(?:programme|program)\s*[:\-–]\s*([A-Za-z][A-Za-z.,()&' -]{3,70})/i);if(m)return m[1].replace(/\s+(level|year|semester|student|index|id)\b.*$/i,'').trim()}
+  return''}
+let progFound=false;
 function applyLocal(text){const s=sysOf(data),lines=text.split('\n').map(l=>l.replace(/[|_\[\]{}]/g,' ').replace(/\s+/g,' ').trim()).filter(l=>{const p=parseLine(l,s);return p&&!p.err&&p.code});
-  if(lines.length<2)return 0;const dd=dedupe([{label:'From your upload',text:lines.join('\n')}]);lastRemoved=dd.removed;data.sems=dd.sems;return data.sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
-async function handle(files){files=[...files];if(!files.length)return;
+  if(lines.length<2)return 0;const pr=detectProg(text);if(pr){data.prog=pr.slice(0,80);progFound=true}
+  const dd=dedupe([{label:'From your upload',text:lines.join('\n')}]);lastRemoved=dd.removed;data.sems=dd.sems;return data.sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
+async function handle(files){files=[...files];if(!files.length)return;progFound=false;
+  if(data.name===DEMO.name&&data.prog===DEMO.prog){data.name='';data.prog=''}
   const pdfs=files.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)),pics=files.filter(f=>f.type.startsWith('image/'));
   if(!pdfs.length&&!pics.length)return ust('That file type isn\'t supported. Use a PDF or a screenshot.','err');
   try{ust('<span class="spin"></span>Reading your results…');
@@ -486,7 +494,7 @@ async function handle(files){files=[...files];if(!files.length)return;
         try{text+='\n'+await ocr(imgs,p=>ust(`<span class="spin"></span>Reading your screenshot on this device… ${Math.round(p*100)}%`))}catch(e){if(!text.trim())return ust('Couldn\'t read that screenshot here. Paste your courses as text below instead.','err')}}
       n=applyLocal(text)}
     if(!n)return ust('I couldn\'t find courses in that file. Try a screenshot, or paste the lines below.','err');
-    renderSems();ust(`Found ${n} courses${lastRemoved?` and removed ${lastRemoved} duplicate${lastRemoved>1?'s':''}`:''}. Check them below, fix anything that looks off, then hit Play.`,'ok');
+    renderSems();const noProg=!progFound&&!data.prog;ust(`Found ${n} courses${lastRemoved?` and removed ${lastRemoved} duplicate${lastRemoved>1?'s':''}`:''}. ${noProg?'Your programme wasn\'t on the slip, so type it in below (optional). ':''}Check the courses, fix anything that looks off, then hit Play.`,'ok');$('pg').classList.toggle('need',noProg);if(!data.name)$('nm').classList.add('need');
     document.querySelector('.sem')?.scrollIntoView({behavior:'smooth',block:'center'})}
   catch(e){ust(e&&e.code==='rate_limited'?'Too many uploads just now. Wait a minute and try again.':e&&e.code==='not_granted'?'Reading uploads needs your permission. You can paste your courses below instead.':'Something went wrong reading that file. Try a clearer screenshot, or paste your courses below.','err')}}
 $('file').onchange=e=>{handle(e.target.files);e.target.value=''};
