@@ -47,16 +47,27 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.drop:focus-with
 @keyframes spin{to{transform:rotate(360deg)}}
 .cd{position:absolute;top:50%;left:50%;width:clamp(160px,18vw,220px);aspect-ratio:9/16;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 50px rgba(0,0,0,.35);transition:transform .5s}
 .cd small{font-size:13px;font-weight:600;opacity:.85}.cd .big{font-size:clamp(28px,3.2vw,42px)}
-.c1{background:var(--y);color:var(--k);transform:translate(-140%,-44%) rotate(-10deg)}
-.c2{background:var(--r);color:var(--rt);text-align:right;align-items:flex-end;transform:translate(18%,-54%) rotate(9deg)}
-.c3{background:var(--k);color:#fff;transform:translate(-58%,-50%) rotate(-1deg);z-index:2}
-.fan:hover .c1{transform:translate(-148%,-46%) rotate(-13deg)}.fan:hover .c2{transform:translate(26%,-56%) rotate(12deg)}
+.fan{--t1:translate(-140%,-44%) rotate(-10deg);--t1s:translate(-148%,-46%) rotate(-13deg);--t1b:translate(-156%,-40%) rotate(-17deg);
+  --t2:translate(18%,-54%) rotate(9deg);--t2s:translate(26%,-56%) rotate(12deg);--t2b:translate(34%,-60%) rotate(16deg);
+  --t3:translate(-58%,-50%) rotate(-1deg);--t3s:translate(-58%,-52%) rotate(-1deg);--t3b:translate(-58%,-56%) rotate(2deg) scale(1.04)}
+.c1{background:var(--y);color:var(--k);transform:var(--t1)}
+.c2{background:var(--r);color:var(--rt);text-align:right;align-items:flex-end;transform:var(--t2)}
+.c3{background:var(--k);color:#fff;transform:var(--t3);z-index:2}
+.fan:hover .c1{transform:var(--t1s)}.fan:hover .c2{transform:var(--t2s)}
+@keyframes br1{to{transform:var(--t1s)}}@keyframes br2{to{transform:var(--t2s)}}@keyframes br3{to{transform:var(--t3s)}}
+@keyframes bu1{0%{transform:var(--t1)}45%{transform:var(--t1b)}100%{transform:var(--t1)}}@keyframes bu2{0%{transform:var(--t2)}45%{transform:var(--t2b)}100%{transform:var(--t2)}}@keyframes bu3{0%{transform:var(--t3)}45%{transform:var(--t3b)}100%{transform:var(--t3)}}
+@media (hover:none){.fan{cursor:pointer}.c1{animation:br1 3.4s ease-in-out infinite alternate}.c2{animation:br2 3.4s ease-in-out infinite alternate .3s}.c3{animation:br3 3.4s ease-in-out infinite alternate .15s}
+  .fan.burst .c1{animation:bu1 .75s cubic-bezier(.2,.8,.2,1)}.fan.burst .c2{animation:bu2 .75s cubic-bezier(.2,.8,.2,1)}.fan.burst .c3{animation:bu3 .75s cubic-bezier(.2,.8,.2,1)}}
 .c3 .big{color:var(--y);font-size:clamp(42px,5vw,62px)}
 .tag{font-size:13px;color:rgba(255,255,255,.78);margin-top:14px}
 .unih{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font-weight:600}.unih select{width:auto;max-width:100%;background:#fff;color:#0d0d0d;border:0}
 select{font:16px Archivo,sans-serif;min-height:44px;border-radius:12px;padding:0 12px;background:var(--fld);color:var(--ink);border:1px solid var(--ln);width:100%}
 select:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fan{height:360px}.cd{width:150px}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fan{height:clamp(270px,78vw,340px)}
+.cd{width:clamp(104px,31vw,140px);padding:12px;border-radius:16px}.cd small{font-size:11px}.cd .big{font-size:clamp(18px,5.6vw,24px)}
+.fan{--t1:translate(-124%,-46%) rotate(-7deg);--t1s:translate(-128%,-45%) rotate(-9deg);--t1b:translate(-133%,-42%) rotate(-12deg);--t2:translate(26%,-54%) rotate(7deg);--t2s:translate(30%,-55%) rotate(9deg);--t2b:translate(35%,-58%) rotate(12deg);--t3:translate(-50%,-50%);--t3s:translate(-50%,-53%);--t3b:translate(-50%,-57%) rotate(2deg) scale(1.04)}
+.c3 .big{font-size:clamp(26px,8vw,34px)}#pv2{font-size:clamp(14px,4.2vw,19px)!important;max-width:62%!important}
+}
 </style>
 <header class="band hero">
   <div class="wrap">
@@ -609,6 +620,7 @@ ph.addEventListener('pointerdown',e=>{if(e.target.closest('.z,.cls-x'))return;ho
 const rel=()=>{clearTimeout(hold);ph.classList.remove('paused')};ph.addEventListener('pointerup',rel);ph.addEventListener('pointerleave',rel);
 document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='Escape')close()});
 $('playDemo').onclick=()=>open({...DEMO,uni:data.uni});$('play').onclick=()=>open(data);
+{const fan=document.querySelector('.fan');let bt=0;fan.addEventListener('click',()=>{fan.classList.remove('burst');void fan.offsetWidth;fan.classList.add('burst');clearTimeout(bt);bt=setTimeout(()=>fan.classList.remove('burst'),800)})}
 renderSems();
 }
 </script>
