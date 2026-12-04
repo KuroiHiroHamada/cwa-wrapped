@@ -138,11 +138,20 @@ textarea{min-height:160px;resize:vertical;font-size:15px}
 .blend input{background:#1a1a1a;color:#fff;border-color:#333;margin-bottom:10px}
 .codebox{display:flex;gap:10px;margin-bottom:18px}.codebox input{margin:0;font-size:14px}
 .codebox button{flex:none}
-.bres{border-radius:24px;padding:26px;min-height:300px;display:grid;align-content:center;gap:12px;background:conic-gradient(from 200deg,var(--g),var(--y),var(--r),var(--g));color:var(--k)}
-.bres .big{font-size:clamp(70px,10vw,120px)}
-.bres .who{display:flex;justify-content:space-between;font-weight:800;font-size:20px;gap:10px}
-.bres .vs{background:rgba(255,255,255,.85);border-radius:16px;padding:14px;display:grid;gap:6px;font-size:15px}
-.bres .vs div{display:flex;justify-content:space-between;gap:10px}.bres .vs b{white-space:nowrap}
+.bres{border-radius:24px;padding:24px;min-height:300px;display:grid;align-content:center;gap:14px;background:var(--g);color:#fff;position:relative;overflow:hidden;transition:background .4s}
+.bres::before{content:"";position:absolute;top:-35%;right:-25%;width:85%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--y),transparent 65%);opacity:.4;pointer-events:none}
+.bres::after{content:"";position:absolute;bottom:-40%;left:-25%;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--r),transparent 65%);opacity:.35;pointer-events:none}
+.bres>*{position:relative;z-index:1}
+.bres .who{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;font-weight:800;font-size:20px;align-items:center}
+.bres .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bres .who span:last-child{text-align:right}.bres .who i{font-style:normal;color:var(--y)}
+.bres .big{font-size:clamp(70px,10vw,120px);color:var(--y)}
+.bres .vd{font-weight:800;font-size:20px;line-height:1.25}
+.cmp{background:rgba(0,0,0,.3);border-radius:16px;padding:4px 16px}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.cmp div:last-child{border-bottom:0}
+.cmp small{grid-column:1/-1;opacity:.72;font-size:13px}
+.cmp b{font-weight:800;line-height:1.25;overflow-wrap:anywhere}.cmp b+b{text-align:right}
+.bres .tip{font-size:15px;opacity:.92}
 @media(max-width:860px){.blend .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band blend" id="blendSec">
@@ -157,7 +166,7 @@ textarea{min-height:160px;resize:vertical;font-size:15px}
       <button class="b1" id="doBlend">Blend us</button>
       <div class="ust" id="bst" role="status" style="margin-top:10px"></div>
     </div>
-    <div class="bres" id="bres"><div class="big">?%</div><div style="font-weight:800;font-size:20px">Your study-buddy match shows here.</div></div>
+    <div class="bres" id="bres"><div class="big">?%</div><div class="vd">Your study-buddy match shows here.</div></div>
   </div>
 </section>
 
@@ -231,6 +240,7 @@ textarea{min-height:160px;resize:vertical;font-size:15px}
 .dist em{font-style:normal;text-align:right}
 .dist.tight{gap:7px}.dist.tight div{font-size:18px}.dist.tight span.bar{height:20px}
 @keyframes grow2{from{transform:scaleX(0)}}
+.pill{align-self:flex-start;border:2px solid currentColor;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.35}
 .opts{display:grid;gap:10px}
 .opts button{background:rgba(255,255,255,.14);color:inherit;text-align:left;border-radius:16px;min-height:58px;padding:10px 16px;font-weight:800;box-shadow:inset 0 0 0 2px currentColor}
 .opts button.yes{background:var(--y);color:var(--k)}.opts button.no{opacity:.45}
@@ -285,8 +295,8 @@ const f2=n=>(+n).toFixed(2);
 const G4=[['A',80,4],['B+',75,3.5],['B',70,3],['C+',65,2.5],['C',60,2],['D+',55,1.5],['D',50,1]];
 const SYS={
  knust:{name:'KNUST',theme:{g:'#0b6b3a',gd:'#053a20',y:'#f6c400',r:'#e0302a',rt:'#ffffff'},full:'Kwame Nkrumah University of Science and Technology (KNUST)',metric:'CWA',long:'Cumulative weighted average',type:'avg',max:100,grades:[['A',70],['B',60],['C',50],['D',40],['F',0]],classes:[[70,'First Class'],[60,'Second Class Upper'],[50,'Second Class Lower'],[40,'Pass']],fail:'Below Pass'},
- ug:{name:'UG',theme:{g:'#1b2a78',gd:'#0d1545',y:'#f9e04b',r:'#c5a54e',rt:'#0d1545'},full:'University of Ghana, Legon (UG)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',45,.5],['F',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'},
- ucc:{name:'UCC',theme:{g:'#2e2d88',gd:'#17164a',y:'#fdee00',r:'#e34234',rt:'#ffffff'},full:'University of Cape Coast (UCC)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
+ ug:{name:'UG',theme:{g:'#0f1a4a',gd:'#070d2b',y:'#d4b24c',r:'#fff04a',rt:'#0f1a4a'},full:'University of Ghana, Legon (UG)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',45,.5],['F',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'},
+ ucc:{name:'UCC',theme:{g:'#3a2c9e',gd:'#1d1557',y:'#fdee00',r:'#e34234',rt:'#ffffff'},full:'University of Cape Coast (UCC)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
  uew:{name:'UEW',theme:{g:'#1e30a8',gd:'#0f185e',y:'#f3f5ff',r:'#e8201a',rt:'#ffffff'},full:'University of Education, Winneba (UEW)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.5,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
  nuc:{name:'Nigeria',theme:{g:'#008751',gd:'#004a2c',y:'#eaf7f0',r:'#141414',rt:'#ffffff'},full:'Nigerian universities (NUC 5-point scale)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:5,grades:[['A',70,5],['B',60,4],['C',50,3],['D',45,2],['E',40,1],['F',0,0]],classes:[[4.5,'First Class'],[3.5,'Second Class Upper'],[2.4,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'}};
 const sysOf=d=>SYS[d&&d.uni]||SYS.knust;
@@ -321,21 +331,47 @@ function compute(d){const s=sysOf(d);
   return{sys:s,name:(d.name||'').trim()||'Scholar',prog:(d.prog||'').trim(),sems,used,all,C,S,cwa:C?S/C:null,genres}}
 
 /* ---------- personality ---------- */
-const AURA={A:['#f6c400','Golden','You glow under pressure. Exams bring out your best.'],B:['#1fbf6a','Emerald','Grounded and growing. You stack wins quietly.'],C:['#2bb3c0','Teal','Calm in the chaos. You keep moving no matter what.'],D:['#ff8a3d','Amber','Pure fighting spirit. You never give up a course.'],F:['#ff3b6b','Crimson','Rebuilding season. The comeback starts here.']};
+const GCOL={A:'#f6c400',B:'#1fbf6a',C:'#2bb3c0',D:'#ff8a3d',F:'#ff3b6b'};
 const grp=(gi,n)=>{const p=n>1?gi/(n-1):0;return p===0?'A':p<=.34?'B':p<=.6?'C':p<.999?'D':'F'};
-function aura(r){const n=r.sys.grades.length,cnt={};r.all.forEach(c=>{const g=grp(c.gi,n);cnt[g]=(cnt[g]||0)+1});
-  const ord=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]),cols=ord.slice(0,3).map(g=>AURA[g][0]);while(cols.length<3)cols.push(cols[0]);
-  return{main:ord[0],name:AURA[ord[0]][1],line:AURA[ord[0]][2],cols,css:`conic-gradient(from 0deg,${cols[0]},${cols[1]},${cols[2]},${cols[0]})`}}
-function persona(r){const s=r.sys,M=s.max,vs=r.all.map(c=>c.v),mn=Math.min(...vs),mean=vs.reduce((a,b)=>a+b,0)/vs.length;
-  const sd=Math.sqrt(vs.reduce((a,b)=>a+(b-mean)**2,0)/vs.length),trend=r.used.length>1?r.used[r.used.length-1].swa-r.used[0].swa:0;
-  const c0=s.classes[0][0],c1=s.classes[1][0],srt=[...r.all].sort(rank);
-  if(r.cwa>=c0&&mn>=c1)return['The Untouchable','First Class, and not one course got close to scaring you.'];
-  if(trend>=.05*M)return['The Comeback Kid',`Your semester average climbed ${fv(trend,s)} points from first to latest. Main character arc.`];
-  if(r.cwa>=c0)return['The First Class Chaser',`You live above ${fv(c0,s)} and you intend to stay there.`];
-  if(sd<.06*M)return['The Metronome','Steady and reliable. Your results barely move. Lecturers love that.'];
-  if(sd>.14*M)return['The Plot Twist',`Results from ${disp(srt[srt.length-1])} to ${disp(srt[0])}. Nobody, including you, knows what is coming next.`];
-  if(r.cwa>=c1)return['The Second Upper Strategist','Solid, smart and close enough to First Class to smell it.'];
-  return['The Survivor','Every credit earned the hard way. That counts for more than people think.']}
+function stats(r){const s=r.sys,M=s.max,n=s.grades.length,vs=r.all.map(c=>c.v),mean=vs.reduce((a,b)=>a+b,0)/vs.length;
+  const sd=Math.sqrt(vs.reduce((a,b)=>a+(b-mean)**2,0)/vs.length)/M,sw=r.used.map(x=>x.swa);
+  const trend=sw.length>1?(sw[sw.length-1]-sw[0])/M:0,lastJump=sw.length>1?(sw[sw.length-1]-sw[sw.length-2])/M:0;
+  const climb=sw.length>=3&&sw.every((v,i)=>i===0||v>sw[i-1]);
+  const failGp=s.type==='avg'?0:s.grades[n-1][2];
+  const fails=r.all.filter(c=>c.gi===n-1&&(s.type==='avg'||failGp===0)).length;
+  const aShare=r.all.filter(c=>c.gi===0).length/r.all.length;
+  const ci=v=>{const i=s.classes.findIndex(c=>v>=c[0]);return i<0?s.classes.length:i};
+  const g2=r.genres.filter(g=>g.n>=2),mn=Math.min(...vs);
+  return{M,sd,trend,lastJump,climb,fails,aShare,mn,ci,g2,c0:s.classes[0][0],c1:s.classes[1][0],sw}}
+const AURAS={
+ top:{steady:['Golden','You glow under pressure. Exams bring out your best.',['#f6c400','#ffe27a','#f39c12']],
+      rising:['Solar Flare','Already at the top and still heating up.',['#ffb300','#ff6a00','#ffe066']],
+      wild:['Supernova','Brilliant and explosive. When you hit, you hit hard.',['#ff3cac','#f6c400','#784ba0']]},
+ mid:{steady:['Emerald','Grounded and growing. You stack wins quietly.',['#1fbf6a','#0b8f4d','#a8e6a1']],
+      rising:['Aurora','Lighting up more with every semester.',['#2bd9a8','#7b5cff','#1fbf6a']],
+      wild:['Electric Violet','Unpredictable spark. Big highs, bold energy.',['#7b2ff7','#f107a3','#3d5afe']]},
+ low:{steady:['Ocean Teal','Calm in the chaos. You keep moving no matter what.',['#2bb3c0','#1565c0','#7fe3e0']],
+      rising:['Ember','Rising from the ashes. The fire is catching.',['#ff7043','#ffca28','#d84315']],
+      wild:['Storm','Thunder and lightning, but storms always clear.',['#5c6bc0','#26c6da','#37474f']]}};
+function aura(r){const t=stats(r),band=r.cwa>=t.c0?'top':r.cwa>=t.c1?'mid':'low',style=t.trend>=.04?'rising':t.sd>.12?'wild':'steady';
+  const a=AURAS[band][style],cols=a[2];
+  return{name:a[0],line:a[1],cols,band,style,how:`${band==='top'?'Top':band==='mid'?'Middle':'Building'} tier · ${style} style`,css:`conic-gradient(from 0deg,${cols[0]},${cols[1]},${cols[2]},${cols[0]})`}}
+function persona(r){const s=r.sys,t=stats(r),f=v=>fv(v,s);
+  const top=t.g2[0],gap=top?(top.avg-r.cwa)/t.M:0;
+  if(r.cwa>=t.c0&&t.mn>=t.c1&&t.aShare>=.6)return['The Untouchable','First Class, and not one course got close to scaring you.','First Class average, mostly top grades, and no course below Second Upper.'];
+  if(t.climb)return['The Steady Climber',`${t.sw.length} semesters, and every single one beat the last. Relentless.`,'Every semester better than the one before (3+ semesters).'];
+  if(t.sw.length>=3&&t.lastJump>=.07)return['The Clutch Player','When it mattered most, you turned it all the way up.','A big jump in your latest semester.'];
+  if(t.trend>=.05||(r.used.length>1&&t.ci(r.used[r.used.length-1].swa)<t.ci(r.used[0].swa)))return['The Comeback Kid','You started slow and finished strong. Main character arc.','Your latest semester sits well above your first.'];
+  if(t.trend<=-.05)return['The Reset Button','Last semester dipped. The next one is your comeback chapter.','Your latest semester came in below your first.'];
+  if(top&&gap>=.1)return['The Specialist',`${top.name} is your arena. You dominate it.`,`Your ${top.name} average beats your overall average by a mile.`];
+  if(t.fails)return['The Survivor','You took a hit and kept moving. That counts for more than people think.','Pushed through even with a tough course in the mix.'];
+  if(t.sd>.16)return['The Plot Twist','Highs, lows, surprises. Nobody, including you, knows what is coming next.','Results that swing a lot from course to course.'];
+  if(r.cwa>=t.c0)return['The First Class Chaser',`You live above ${f(t.c0)} and you intend to stay there.`,'A First Class average.'];
+  if(t.g2.length>=4&&t.g2.every(g=>g.avg>=t.c1+(t.c0-t.c1)/2))return['The All-Rounder','Strong in every subject. No weak spots to exploit.','4+ subjects, every one of them comfortably Second Upper or better.'];
+  if(t.sd<.04)return['The Metronome','Steady and reliable. Your results barely move. Lecturers love that.','Very consistent results across courses.'];
+  if(t.sd>.14)return['The Plot Twist','Highs, lows, surprises. Nobody, including you, knows what is coming next.','Results that swing a lot from course to course.'];
+  if(r.cwa>=t.c1)return['The Second Upper Strategist','Solid, smart and close enough to First Class to smell it.','A Second Upper average.'];
+  return['The Underdog','Quietly building. Underdogs write the best stories.','Building your average one course at a time.']}
 const era=(v,s)=>['Main Character era','Lock-in era','Survival era'][s.classes.findIndex(c=>v>=c[0])]||'Character Development era';
 function target(r,N=18){const{C,S,cwa,sys:s}=r,cl=s.classes,fm=v=>fv(v,s)+unit(s);
   if(cwa>=cl[0][0]){const need=(cl[0][0]*(C+N)-S)/N;return need<=0?`You could have a rough ${N}-credit semester and still keep First Class. Please don't test this.`:`To keep First Class, average at least <b>${fm(need)}</b> over your next ${N} credits.`}
@@ -447,14 +483,17 @@ function readCode(s){s=s.trim();if(!s.startsWith('CWAW1.'))throw 0;const o=JSON.
 $('cpCode').onclick=async()=>{const v=$('myCode').value;try{await navigator.clipboard.writeText(v);$('cpCode').textContent='Copied!'}catch(e){$('myCode').select();$('cpCode').textContent='Press copy'}setTimeout(()=>$('cpCode').textContent='Copy',2000)};
 $('doBlend').onclick=()=>{const r=compute(data);if(r.all.length<3)return $('bst').textContent='Add your own results first.';
   let f;try{f=readCode($('frCode').value)}catch(e){return $('bst').textContent='That code doesn\'t look right. Ask them to copy it again.'}
+  if($('frCode').value.trim()===$('myCode').value.trim())return $('bst').textContent='That\'s your own code 😄 Paste your course mate\'s code instead.';
   const me=summary(r),gm=Object.fromEntries(me.g),sh=f.g.filter(g=>gm[g[0]]!=null),pm=me.c/me.M*100,pf=f.c/f.M*100,same=me.u===f.u;
   $('bst').textContent=same?'':`Different schools: ${me.u} vs ${f.u}. The match is rough, since the scales differ.`;
   let m=100-Math.abs(pm-pf)*2.2-(me.p===f.p?0:6)+sh.length*3;m=Math.round(Math.max(38,Math.min(99,m)));
   const v=m>=88?'Study-group soulmates. Book the library seats now.':m>=74?'Strong match. You two could carry a group assignment.':m>=58?'Complementary chaos. You cover each other\'s blind spots.':'Opposites attract. Split the group work wisely.';
   const lead=!same?'Different scales':Math.abs(pm-pf)<.05?'Dead heat':pm>pf?`${me.n} leads`:`${f.n} leads`;
   const best=sh.map(g=>({g:g[0],d:gm[g[0]]-g[1]})).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0];
-  $('bres').innerHTML=`<div class="who"><span>${esc(me.n)}</span><span>×</span><span>${esc(f.n)}</span></div><div class="big">${m}%</div><div style="font-weight:800;font-size:20px">${v}</div>
-  <div class="vs"><div><span>${esc(lead)}</span><b>${f2(me.c)} ${esc(me.mt)} vs ${f2(f.c)} ${esc(f.mt)}</b></div><div><span>Personas</span><b>${esc(me.p.replace('The ',''))} · ${esc(String(f.p).replace('The ',''))}</b></div><div><span>Auras</span><b>${esc(me.a)} + ${esc(f.a)}</b></div>${best?`<div><span>${esc(best.g)} tutor</span><b>${esc(best.d>=0?me.n:f.n)}</b></div>`:''}</div>`};
+  const row=(l,a,b)=>`<div><small>${l}</small><b>${esc(a)}</b><b>${esc(b)}</b></div>`;
+  $('bres').innerHTML=`<div class="who"><span>${esc(me.n)}</span><i>×</i><span>${esc(f.n)}</span></div><div class="big">${m}%</div><div class="vd">${v}</div>
+  <div class="cmp">${row(same?(lead==='Dead heat'?'Average · dead heat':'Average · '+lead):'Average · different scales',`${f2(me.c)} ${me.mt}`,`${f2(f.c)} ${f.mt}`)}${row('Persona',me.p.replace('The ',''),String(f.p).replace('The ',''))}${row('Aura',me.a,f.a)}${row('Top course',me.t,f.t||'–')}</div>
+  ${best&&Math.abs(best.d)>=3?`<div class="tip">📚 ${esc(best.d>0?me.n:f.n)} could tutor ${esc(best.d>0?f.n:me.n)} in ${esc(best.g)}.</div>`:''}`};
 
 /* ---------- share image ---------- */
 async function shareImg(r,p,au,top){try{await Promise.all([document.fonts.load('100px "Archivo Black"'),document.fonts.load('800 40px Archivo')])}catch(e){}
@@ -491,10 +530,10 @@ function stories(r){const s=r.sys,n=s.grades.length,M=s.metric;
   if(r.used.length>1){let bj=null;for(let i=1;i<r.used.length;i++){const d=r.used[i].swa-r.used[i-1].swa;if(!bj||d>bj.d)bj={d,b:r.used[i]}}
     L.push({bg:'var(--gd)',fg:'#fff',h:`<div class="k a">Your eras</div><div class="eras">${r.used.map((x,i)=>`<div class="a" style="--d:${.25+i*.25}s"><b>${era(x.swa,s)}</b><small>${esc(x.label)}</small><em>${fv(x.swa,s)}</em></div>`).join('')}</div><p class="a" style="--d:${.4+r.used.length*.25}s">${bj.d>0?`Biggest glow-up: <b>+${f2(bj.d)}</b> going into ${esc(bj.b.label)}.`:'No big jumps, just consistency. That is a flex too.'}</p>`});}
   const cnt=s.grades.map((_,i)=>r.all.filter(c=>c.gi===i).length),mx=Math.max(...cnt),A0=s.grades[0][0],tight=n>6?' tight':'';
-  L.push({bg:'#fff',fg:'var(--k)',h:`<div class="k a">Your grade mix</div><h3 class="a" style="--d:.1s">You collected ${cnt[0]} ${A0}${cnt[0]===1?'':'s'}.</h3><div class="dist${tight}">${s.grades.map((g,i)=>`<div><span>${g[0]}</span><span class="bar" style="width:${mx?Math.max(2,cnt[i]/mx*100):2}%;--d:${.3+i*.1}s;background:${AURA[grp(i,n)][0]}"></span><em>${cnt[i]}</em></div>`).join('')}</div><p class="a" style="--d:1s">Signature grade: <b>${s.grades[cnt.indexOf(mx)][0]}</b>.</p>`});
+  L.push({bg:'#fff',fg:'var(--k)',h:`<div class="k a">Your grade mix</div><h3 class="a" style="--d:.1s">You collected ${cnt[0]} ${A0}${cnt[0]===1?'':'s'}.</h3><div class="dist${tight}">${s.grades.map((g,i)=>`<div><span>${g[0]}</span><span class="bar" style="width:${mx?Math.max(2,cnt[i]/mx*100):2}%;--d:${.3+i*.1}s;background:${GCOL[grp(i,n)]}"></span><em>${cnt[i]}</em></div>`).join('')}</div><p class="a" style="--d:1s">Signature grade: <b>${s.grades[cnt.indexOf(mx)][0]}</b>.</p>`});
   L.push({bg:'#5b2a86',fg:'#fff',h:`<div class="k a">The one that humbled you</div><h3 class="a" style="--d:.3s">${cn(low)}</h3><p class="a" style="--d:.4s">${ct(low)}</p>${big(low,'#ffd6f0')}<p class="a" style="--d:1.1s">${lowQuip(low,n)}</p>`});
-  L.push({bg:'#111',fg:'#fff',h:`<div class="k a">Your grade aura is</div><div class="aura a" style="--d:.3s;background:${au.css}"></div><h3 class="a" style="--d:.8s;color:${au.cols[0]}">${au.name}</h3><p class="a" style="--d:1.1s">${au.line}</p>`});
-  L.push({bg:'var(--y)',fg:'var(--k)',h:`<div class="k a">And your scholar persona is…</div><h3 class="a" style="--d:.9s;font-size:clamp(44px,13vw,64px)">${p[0]}</h3><p class="a" style="--d:1.4s">${p[1]}</p>`});
+  L.push({bg:'#111',fg:'#fff',h:`<div class="k a">Your grade aura is</div><div class="aura a" style="--d:.3s;background:${au.css}"></div><h3 class="a" style="--d:.8s;color:${au.cols[0]}">${au.name}</h3><p class="a" style="--d:1.1s">${au.line}</p><div class="pill a" style="--d:1.4s">${au.how}</div>`});
+  L.push({bg:'var(--y)',fg:'var(--k)',h:`<div class="k a">And your scholar persona is…</div><h3 class="a" style="--d:.9s;font-size:clamp(40px,12vw,60px)">${p[0]}</h3><p class="a" style="--d:1.4s">${p[1]}</p><div class="pill a" style="--d:1.8s">🔓 Unlocked by: ${p[2]}</div>`});
   L.push({bg:'var(--k)',fg:'#fff',h:`<div class="k a">Your ${M} right now</div><div class="huge a" style="--d:.2s;color:var(--y)" data-n="${r.cwa}" data-dp="2">0</div><h3 class="a" style="--d:.9s">${klass(r.cwa,s)}</h3><p class="a" style="--d:1.4s">${target(r)}</p>`});
   L.push({bg:'var(--y)',fg:'var(--k)',fin:1,share:{r,p,au,top},h:`<div class="card a"><div style="position:absolute;inset:-30%;background:${au.css};opacity:.35;filter:blur(40px)"></div><div style="position:relative;display:grid;gap:8px"><div style="font-weight:600">${esc(r.name)}'s ${M} Wrapped ${YEAR} · ${esc(s.name)}</div><div class="huge">${f2(r.cwa)}</div><div style="font-weight:800;font-size:20px">${klass(r.cwa,s)}</div>
     <div class="gr"><div>Top course<b>${cn(top)} · ${esc(disp(top))}</b></div><div>Persona<b>${p[0]}</b></div><div>Top genre<b>${r.genres[0]?esc(r.genres[0].name):'–'}</b></div><div>Aura<b>${au.name}</b></div></div></div></div>
