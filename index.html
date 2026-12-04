@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CWA Wrapped KNUST</title>
+<title>CWA Wrapped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -294,11 +294,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const f2=n=>(+n).toFixed(2);
 const G4=[['A',80,4],['B+',75,3.5],['B',70,3],['C+',65,2.5],['C',60,2],['D+',55,1.5],['D',50,1]];
 const SYS={
- knust:{name:'KNUST',theme:{g:'#0b6b3a',gd:'#053a20',y:'#f6c400',r:'#e0302a',rt:'#ffffff'},full:'Kwame Nkrumah University of Science and Technology (KNUST)',metric:'CWA',long:'Cumulative weighted average',type:'avg',max:100,grades:[['A',70],['B',60],['C',50],['D',40],['F',0]],classes:[[70,'First Class'],[60,'Second Class Upper'],[50,'Second Class Lower'],[40,'Pass']],fail:'Below Pass'},
- ug:{name:'UG',theme:{g:'#0f1a4a',gd:'#070d2b',y:'#d4b24c',r:'#fff04a',rt:'#0f1a4a'},full:'University of Ghana, Legon (UG)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',45,.5],['F',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'},
- ucc:{name:'UCC',theme:{g:'#3a2c9e',gd:'#1d1557',y:'#fdee00',r:'#e34234',rt:'#ffffff'},full:'University of Cape Coast (UCC)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
- uew:{name:'UEW',theme:{g:'#1e30a8',gd:'#0f185e',y:'#f3f5ff',r:'#e8201a',rt:'#ffffff'},full:'University of Education, Winneba (UEW)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.5,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
- nuc:{name:'Nigeria',theme:{g:'#008751',gd:'#004a2c',y:'#eaf7f0',r:'#141414',rt:'#ffffff'},full:'Nigerian universities (NUC 5-point scale)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:5,grades:[['A',70,5],['B',60,4],['C',50,3],['D',45,2],['E',40,1],['F',0,0]],classes:[[4.5,'First Class'],[3.5,'Second Class Upper'],[2.4,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'}};
+ knust:{opt:'KNUST (Kwame Nkrumah Univ.)',name:'KNUST',theme:{g:'#0b6b3a',gd:'#053a20',y:'#f6c400',r:'#e0302a',rt:'#ffffff'},full:'Kwame Nkrumah University of Science and Technology (KNUST)',metric:'CWA',long:'Cumulative weighted average',type:'avg',max:100,grades:[['A',70],['B',60],['C',50],['D',40],['F',0]],classes:[[70,'First Class'],[60,'Second Class Upper'],[50,'Second Class Lower'],[40,'Pass']],fail:'Below Pass'},
+ ug:{opt:'University of Ghana (UG)',name:'UG',theme:{g:'#0f1a4a',gd:'#070d2b',y:'#d4b24c',r:'#fff04a',rt:'#0f1a4a'},full:'University of Ghana, Legon (UG)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',45,.5],['F',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'},
+ ucc:{opt:'University of Cape Coast (UCC)',name:'UCC',theme:{g:'#3a2c9e',gd:'#1d1557',y:'#fdee00',r:'#e34234',rt:'#ffffff'},full:'University of Cape Coast (UCC)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.6,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
+ uew:{opt:'University of Education, Winneba (UEW)',name:'UEW',theme:{g:'#1e30a8',gd:'#0f185e',y:'#f3f5ff',r:'#e8201a',rt:'#ffffff'},full:'University of Education, Winneba (UEW)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:4,grades:[...G4,['E',0,0]],classes:[[3.5,'First Class'],[3,'Second Class Upper'],[2.5,'Second Class Lower'],[2,'Third Class'],[1,'Pass']],fail:'Fail'},
+ nuc:{opt:'Nigeria (NUC 5-point)',name:'Nigeria',theme:{g:'#008751',gd:'#004a2c',y:'#eaf7f0',r:'#141414',rt:'#ffffff'},full:'Nigerian universities (NUC 5-point scale)',metric:'CGPA',long:'Cumulative grade point average',type:'gpa',max:5,grades:[['A',70,5],['B',60,4],['C',50,3],['D',45,2],['E',40,1],['F',0,0]],classes:[[4.5,'First Class'],[3.5,'Second Class Upper'],[2.4,'Second Class Lower'],[1.5,'Third Class'],[1,'Pass']],fail:'Fail'}};
 const sysOf=d=>SYS[d&&d.uni]||SYS.knust;
 const klass=(v,s)=>(s.classes.find(c=>v>=c[0])||[0,s.fail])[1];
 const fv=(v,s)=>s.type==='avg'?(+v).toFixed(1):(+v).toFixed(2);
@@ -383,10 +383,10 @@ const topQuip=c=>c.sc!=null&&c.sc>=85?'Your lecturer definitely knows your name.
 const lowQuip=(c,n)=>{const p=c.gi/(n-1);return p>=.999?'That one may mean a resit. Deep breath: one course does not define your year.':p>=.7?'Passed by the skin of your teeth. A pass is a pass.':p>=.4?"Not your favourite, and that's okay. You moved on.":`Your "worst" result was still ${c.gr}. Kindly relax.`};
 
 /* ---------- editor ---------- */
-const OPTS=Object.entries(SYS).map(([k,s])=>`<option value="${k}">${esc(s.full)}</option>`).join('');
+const OPTS=Object.entries(SYS).map(([k,s])=>`<option value="${k}">${esc(s.opt||s.full)}</option>`).join('');
 function applySys(){const s=sysOf(data),rs=document.documentElement.style;Object.entries(s.theme).forEach(([k,v])=>rs.setProperty('--'+k,v));
   ['uni','uniH'].forEach(id=>{const el=$(id);if(!el.options.length)el.innerHTML=OPTS;el.value=data.uni});
-  $('hm1').textContent=s.metric;$('edTag').textContent=`${YEAR} ${s.name} edition`;$('lt').textContent=`${s.long} (${s.metric})`;
+  $('hm1').textContent=s.metric;document.title=`${s.metric} Wrapped · ${s.name}`;$('edTag').textContent=`${YEAR} ${s.name} edition`;$('lt').textContent=`${s.long} (${s.metric})`;
   const cls=s.classes.map(c=>`${c[1].replace('Second Class ','Second ')} ${s.type==='avg'?c[0]:f2(c[0])}+`).join(' · ');
   const gr=s.grades.map(g=>s.type==='avg'?`${g[0]} ${g[1]}+`:`${g[0]} ${g[1]}+ (${g[2]})`).join(' · ');
   $('ftA').innerHTML=`<b>How ${s.metric} is worked out</b><br>`+(s.type==='avg'?'Σ(score × credit hours) ÷ Σ(credit hours), across every course you\'ve taken.':'Σ(grade point × credits) ÷ Σ(credits). Each mark or letter grade becomes a grade point first.');
