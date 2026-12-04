@@ -400,6 +400,8 @@ function renderSems(){const s=sysOf(data),ph=s.type==='avg'?'MATH 151 Algebra, 4
   <textarea aria-label="Courses for ${esc(x.label)}" data-i="${i}" data-f="text" placeholder="${ph}">${esc(x.text)}</textarea><div class="st" id="st${i}"></div></div>`).join('');
   $('nm').value=data.name||'';$('pg').value=data.prog||'';applySys();update()}
 function update(){const r=compute(data),s=r.sys,hint=s.type==='avg'?'end each line with credits then score':'end each line with credits then a score or letter grade';
+  const dk=new Map();r.used.forEach((x,si)=>x.courses.forEach(c=>{const k=[(c.code||c.title).toUpperCase(),c.cr,disp(c)].join('|');dk.set(k,(dk.get(k)||0)+1)}));const dups=[...dk.values()].reduce((a,v)=>a+(v>1?v-1:0),0);
+  $('ust').dataset.dup=dups;if(dups&&!$('ust').textContent)ust(`Heads up: ${dups} course${dups>1?'s look':' looks'} duplicated. Remove the extra line${dups>1?'s':''} unless it's a resit.`,'err');else if(!dups&&$('ust').textContent.startsWith('Heads up'))ust('');
   r.sems.forEach((x,i)=>{const el=$('st'+i),e=x.errs?` · <span class="er">${x.errs} line${x.errs>1?'s':''} not understood${x.needScore?`: ${s.name} needs marks out of 100, not letter grades`:''}</span>`:'';
     if(el)el.innerHTML=x.cr?`<b>${x.courses.length}</b> courses · <b>${x.cr}</b> credits · semester ${s.type==='avg'?'average':'GPA'} <b>${f2(x.swa)}</b>${e}`:(x.errs?`<span class="er">${x.errs} line${x.errs>1?'s':''} not understood: ${x.needScore?`${s.name} needs marks out of 100, not letter grades`:hint}</span>`:'No courses yet')});
   $('lc').textContent=r.cwa==null?'–':f2(r.cwa);$('lk').textContent=r.cwa==null?'Add some courses':klass(r.cwa,s);
@@ -424,7 +426,7 @@ const ust=(m,c='')=>{$('ust').className='ust '+c;$('ust').innerHTML=m};
 const makePrompt=s=>`You read university results slips. This student is at ${s.full}.
 Extract every course with its credit hours and its result. If a mark out of 100 is shown, put it in "score". If only a letter grade is shown, put the letter in "grade" and leave "score" null. Never use grade points as the score.
 Group courses by semester or academic year/semester as shown; name each semester like "Year 1 · Sem 1" when the year and semester are clear, otherwise use the heading shown on the slip.
-Do not invent anything. Skip a course if its credits or result cannot be read. Ignore summary rows such as GPA, CGPA, SWA, CWA, totals and remarks.
+If the same results appear more than once (for example a page printed twice), include each course only once. Do not invent anything. Skip a course if its credits or result cannot be read. Ignore summary rows such as GPA, CGPA, SWA, CWA, totals and remarks.
 Reply with ONLY this JSON and nothing else:
 {"name":"first name or null","programme":"programme or null","semesters":[{"label":"Year 1 · Sem 1","courses":[{"code":"MATH 151","title":"Algebra","credits":4,"score":72,"grade":null}]}]}`;
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
@@ -448,12 +450,22 @@ async function askClaude(text,images){
   const input=makePrompt(sysOf(data))+(text?`\n\nRESULTS TEXT:\n${text.slice(0,40000)}`:'\n\nThe results slip is in the attached image(s).');
   const opts={modelTier:'default'};if(images.length)opts.images=images;
   const res=await SAMPLE(input,opts),m=(res.text||'').match(/\{[\s\S]*\}/);if(!m)throw{message:'no data'};return JSON.parse(m[0])}
+function dedupe(sems){const s=sysOf(data),seen=new Set(),sigs=new Set();let removed=0;
+  const keyOf=l=>{const p=parseLine(l,s);if(!p||p.err)return null;return[(p.code||p.title).toUpperCase().replace(/\s+/g,' ').trim(),p.cr,p.sc!=null?p.sc:p.gr].join('|')};
+  const out=[];
+  for(const x of sems){const lines=x.text.split('\n').filter(l=>l.trim()),keys=lines.map(keyOf),sig=keys.filter(Boolean).sort().join('~');
+    if(sig&&sigs.has(sig)){removed+=keys.filter(Boolean).length;continue}
+    if(sig)sigs.add(sig);
+    const kept=lines.filter((l,i)=>{const k=keys[i];if(!k)return true;if(seen.has(k)){removed++;return false}seen.add(k);return true});
+    if(kept.length)out.push({...x,text:kept.join('\n')})}
+  return{sems:out,removed}}
+let lastRemoved=0;
 function applyJson(j){const sems=(j.semesters||[]).map((x,i)=>({label:String(x.label||`Semester ${i+1}`).slice(0,40),
     text:(x.courses||[]).filter(c=>+c.credits>0&&((c.score!=null&&+c.score>=0&&+c.score<=100)||/^[A-Fa-f][+-]?$/.test(String(c.grade||'').trim()))).map(c=>`${[c.code,c.title].filter(Boolean).join(' ').replace(/[\n,]/g,' ')}, ${+c.credits}, ${c.score!=null&&c.score!==''?+c.score:String(c.grade).trim().toUpperCase()}`).join('\n')})).filter(x=>x.text);
   if(!sems.length)throw{message:'no courses'};
-  data.sems=sems;if(j.name&&!data.name)data.name=String(j.name).slice(0,40);if(j.programme)data.prog=String(j.programme).slice(0,80);return sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
+  const dd=dedupe(sems);lastRemoved=dd.removed;data.sems=dd.sems;if(j.name&&!data.name)data.name=String(j.name).slice(0,40);if(j.programme)data.prog=String(j.programme).slice(0,80);return data.sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
 function applyLocal(text){const s=sysOf(data),lines=text.split('\n').map(l=>l.replace(/[|_\[\]{}]/g,' ').replace(/\s+/g,' ').trim()).filter(l=>{const p=parseLine(l,s);return p&&!p.err&&p.code});
-  if(lines.length<2)return 0;data.sems=[{label:'From your upload',text:lines.join('\n')}];return lines.length}
+  if(lines.length<2)return 0;const dd=dedupe([{label:'From your upload',text:lines.join('\n')}]);lastRemoved=dd.removed;data.sems=dd.sems;return data.sems.reduce((a,x)=>a+x.text.split('\n').length,0)}
 async function handle(files){files=[...files];if(!files.length)return;
   const pdfs=files.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)),pics=files.filter(f=>f.type.startsWith('image/'));
   if(!pdfs.length&&!pics.length)return ust('That file type isn\'t supported. Use a PDF or a screenshot.','err');
@@ -461,14 +473,14 @@ async function handle(files){files=[...files];if(!files.length)return;
     let text='',imgs=[];
     for(const f of pdfs){const o=await readPdf(f);text+=o.text+'\n';imgs.push(...o.imgs)}
     for(const f of pics)imgs.push(await shrink(f));
-    let n=0;
+    let n=0;lastRemoved=0;
     if(SAMPLE&&(text.trim()||IMG)){ust('<span class="spin"></span>Claude is reading your courses… this takes a few seconds.');
       n=applyJson(await askClaude(text.trim(),IMG?imgs:[]))}
     else{if(imgs.length&&!(SAMPLE&&IMG)){ust('<span class="spin"></span>Reading your screenshot on this device… the first time takes a few seconds.');
         try{text+='\n'+await ocr(imgs,p=>ust(`<span class="spin"></span>Reading your screenshot on this device… ${Math.round(p*100)}%`))}catch(e){if(!text.trim())return ust('Couldn\'t read that screenshot here. Paste your courses as text below instead.','err')}}
       n=applyLocal(text)}
     if(!n)return ust('I couldn\'t find courses in that file. Try a screenshot, or paste the lines below.','err');
-    renderSems();ust(`Found ${n} courses. Check them below, fix anything that looks off, then hit Play.`,'ok');
+    renderSems();ust(`Found ${n} courses${lastRemoved?` and removed ${lastRemoved} duplicate${lastRemoved>1?'s':''}`:''}. Check them below, fix anything that looks off, then hit Play.`,'ok');
     document.querySelector('.sem')?.scrollIntoView({behavior:'smooth',block:'center'})}
   catch(e){ust(e&&e.code==='rate_limited'?'Too many uploads just now. Wait a minute and try again.':e&&e.code==='not_granted'?'Reading uploads needs your permission. You can paste your courses below instead.':'Something went wrong reading that file. Try a clearer screenshot, or paste your courses below.','err')}}
 $('file').onchange=e=>{handle(e.target.files);e.target.value=''};
