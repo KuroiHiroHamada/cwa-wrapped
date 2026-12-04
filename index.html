@@ -253,7 +253,10 @@ textarea{min-height:160px;resize:vertical;font-size:15px}
 .fb{display:flex;gap:10px;flex-wrap:wrap}
 .fb button{background:var(--k);color:#fff}.fb button.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 #copyOut{width:100%;min-height:90px;font-size:13px;display:none}
+#cardview{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center;padding:16px}#cardview[hidden]{display:none}
+.cvbox{display:grid;gap:12px;justify-items:center;max-width:420px;width:100%;color:#fff;text-align:center}.cvbox img{width:100%;max-height:72dvh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default;user-select:auto}.cvbox p{margin:0;font-size:15px}
 </style>
+<div id="cardview" hidden role="dialog" aria-modal="true" aria-label="Your share card"><div class="cvbox"><img alt="Your share card"><p>Press and hold the image, then tap <b>Save to Photos</b> or <b>Share</b>.</p><button class="b1">Done</button></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="CWA Wrapped story">
   <div class="ph" id="ph">
     <div class="bars" id="bars"></div>
@@ -508,6 +511,9 @@ $('doBlend').onclick=()=>{const r=compute(data);if(r.all.length<3)return $('bst'
   ${best&&Math.abs(best.d)>=3?`<div class="tip">📚 ${esc(best.d>0?me.n:f.n)} could tutor ${esc(best.d>0?f.n:me.n)} in ${esc(best.g)}.</div>`:''}`};
 
 /* ---------- share image ---------- */
+let LOGO_P=null;
+function logoImg(){return LOGO_P=LOGO_P||new Promise((res,rej)=>{const raw=getComputedStyle(document.documentElement).getPropertyValue('--logo'),m=raw.match(/url\(\s*(['"]?)(data:[^'")]+)\1\s*\)/);
+  if(!m)return rej(new Error('no logo'));const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=m[2]})}
 async function shareImg(r,p,au,top){try{await Promise.all([document.fonts.load('100px "Archivo Black"'),document.fonts.load('800 40px Archivo')])}catch(e){}
   const cs=getComputedStyle(document.documentElement),GC=cs.getPropertyValue('--g').trim()||'#0b6b3a',YC=cs.getPropertyValue('--y').trim()||YC;const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
   x.fillStyle=GC;x.fillRect(0,0,1080,1920);
@@ -520,7 +526,7 @@ async function shareImg(r,p,au,top){try{await Promise.all([document.fonts.load('
   cells.forEach((cl,i)=>{const X=110+(i%2)*470,Y=1100+Math.floor(i/2)*200;T(cl[0],Y,'600 34px Archivo,Arial,sans-serif',YC,'left',X);
     let v=cl[1],fs=46;const fnt=()=>`800 ${fs}px Archivo,Arial,sans-serif`;x.font=fnt();while(x.measureText(v).width>420&&fs>32){fs-=2;x.font=fnt()}while(x.measureText(v).width>420&&v.length>4)v=v.slice(0,-2)+'…';T(v,Y+62,fnt(),'#ffffff','left',X)});
   T(SITE?`Make yours: ${SITE}`.slice(0,52):`Make yours: ${S.metric} Wrapped`,1768,'600 34px Archivo,Arial,sans-serif','#ffffff','center',540);
-  try{const im=new Image();im.src=getComputedStyle(document.documentElement).getPropertyValue('--logo').trim().slice(4,-1).replace(/^["']|["']$/g,'');await im.decode();
+  try{const im=await logoImg();
     const lw=Math.round(124*452/480),o=document.createElement('canvas');o.width=lw;o.height=124;const ox=o.getContext('2d');ox.drawImage(im,0,0,lw,124);ox.globalCompositeOperation='source-in';ox.fillStyle=YC;ox.fillRect(0,0,lw,124);
     x.drawImage(o,540-lw/2+30,1786);T('by',1862,'600 32px Archivo,Arial,sans-serif','#ffffff','right',540-lw/2+16)}catch(e){T('by HKH',1870,'800 40px Archivo,Arial,sans-serif',YC,'center',540)}
   return new Promise(res=>c.toBlob(res,'image/png'))}
@@ -567,13 +573,21 @@ function show(i){cur=i;const s=L[i];ph.style.background=s.bg;ph.style.color=s.fg
       $('qa').textContent=ok?'You know yourself. Let\'s see the score…':'Plot twist! Your real #1 is coming up…';arm(i)})}
   else if(s.fin){$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(s.txt);$('cp').textContent='Copied!'}catch(e){const o=$('copyOut');o.style.display='block';o.value=s.txt;o.select();$('cp').textContent='Copy the text below'}};
     $('rp').onclick=()=>show(0);$('bl').onclick=()=>{close();$('blendSec').scrollIntoView({behavior:'smooth'})};
-    if(!DL&&!ONCLAUDE){const b=$('dl');b.hidden=false;b.onclick=async()=>{b.disabled=true;b.textContent='Making your card…';
-      try{const blob=await shareImg(s.share.r,s.share.p,s.share.au,s.share.top),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`${s.share.r.sys.metric} Wrapped ${YEAR}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);b.textContent='Saved! Post it 🎉'}
-      catch(e){b.textContent='Save for WhatsApp status';$('fmsg').textContent='Screenshot this card instead.'}b.disabled=false}}
+    if(!DL&&!ONCLAUDE){const b=$('dl'),fname=`${s.share.r.sys.metric} Wrapped ${YEAR}.png`,canFiles=!!(navigator.canShare&&window.File)&&(()=>{try{return navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'t.png',{type:'image/png'})]})}catch(e){return false}})();
+      b.hidden=false;if(canFiles)b.textContent='Share to WhatsApp status';
+      b.onclick=async()=>{const lbl=b.textContent;b.disabled=true;b.textContent='Making your card…';
+        try{const blob=await shareImg(s.share.r,s.share.p,s.share.au,s.share.top);
+          if(canFiles){const file=new File([blob],fname,{type:'image/png'});
+            try{await navigator.share({files:[file],text:s.txt});b.textContent='Shared 🎉'}catch(e){b.textContent=lbl;if(e&&e.name!=='AbortError')showCard(blob)}}
+          else if(/iP(hone|ad|od)/.test(navigator.userAgent)){showCard(blob);b.textContent=lbl}
+          else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent='Saved! Post it 🎉'}}
+        catch(e){b.textContent=lbl;$('fmsg').textContent='Screenshot this card instead.'}b.disabled=false}}
     if(DL){const b=$('dl');b.hidden=false;b.onclick=async()=>{b.disabled=true;b.textContent='Making your card…';
       try{const blob=await shareImg(s.share.r,s.share.p,s.share.au,s.share.top);await DL.save({filename:`${s.share.r.sys.metric} Wrapped ${YEAR}.png`,data:blob});b.textContent='Saved! Post it 🎉'}
       catch(e){b.textContent=e&&e.code==='declined'?'Save for WhatsApp status':'Saving isn\'t available here';if(e&&e.code!=='declined')$('fmsg').textContent='Screenshot this card instead.'}b.disabled=false}}}
   else arm(i)}
+function showCard(blob){const u=URL.createObjectURL(blob),o=$('cardview');o.querySelector('img').src=u;o.hidden=false;o.querySelector('button').focus();
+  o.querySelector('button').onclick=()=>{o.hidden=true;URL.revokeObjectURL(u)}}
 function go(d){const n=cur+d;if(n<0)return show(0);if(n>=L.length)return;show(n)}
 function open(d){const r=compute(d);if(r.all.length<3){$('editor').scrollIntoView({behavior:'smooth'});$('lk').textContent='Add at least 3 courses to play';return}
   L=stories(r);$('ov').classList.add('on');document.body.style.overflow='hidden';show(0);$('next').focus()}
