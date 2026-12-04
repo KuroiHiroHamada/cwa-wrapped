@@ -167,12 +167,15 @@ textarea{min-height:160px;resize:vertical;font-size:15px}
 .cred .big-logo{height:clamp(170px,24vw,260px);color:var(--k)}
 .cred h2{font-size:clamp(28px,4vw,44px);margin-bottom:8px}
 .cred p{margin:0;font-size:17px;max-width:34em}
+.credbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.credbtns a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none}.cb1{background:var(--k);color:#fff}.cb2{box-shadow:inset 0 0 0 2px var(--k);color:var(--k)}
+.credbtns a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 @media(max-width:640px){.cred .wrap{grid-template-columns:minmax(0,1fr);justify-items:start}}
 </style>
 <section class="band cred" id="credits">
   <div class="wrap">
     <span class="hkh big-logo" role="img" aria-label="HKH logo"></span>
-    <div><div style="font-weight:600;margin-bottom:6px">Designed and built by</div><h2>Kuroi Hiro Hamada</h2><p>CWA Wrapped is an HKH project, made for KNUST students who deserve their own year-end flex. Share it with your course mates.</p></div>
+    <div><div style="font-weight:600;margin-bottom:6px">Designed and built by</div><h2>Kuroi Hiro Hamada</h2><p>CWA Wrapped is an HKH project, made for students who deserve their own year-end flex. Share it with your course mates.</p>
+      <div class="credbtns"><a class="cb1" href="https://kuroihirohamada.github.io/" target="_blank" rel="noopener">See more HKH projects →</a><a class="cb2" href="https://www.instagram.com/hkh.devs" target="_blank" rel="noopener">Follow @hkh.devs</a></div></div>
   </div>
 </section>
 
@@ -185,6 +188,7 @@ textarea{min-height:160px;resize:vertical;font-size:15px}
     <div id="ftA"></div>
     <div id="ftB"></div>
     <div id="ftC"></div>
+    <div><b>Built by HKH</b><br><a href="https://kuroihirohamada.github.io/" target="_blank" rel="noopener" style="color:inherit">kuroihirohamada.github.io</a> · <a href="https://www.instagram.com/hkh.devs" target="_blank" rel="noopener" style="color:inherit">@hkh.devs</a> on Instagram</div>
   </div>
 </footer>
 
@@ -495,8 +499,8 @@ function stories(r){const s=r.sys,n=s.grades.length,M=s.metric;
   L.push({bg:'var(--y)',fg:'var(--k)',fin:1,share:{r,p,au,top},h:`<div class="card a"><div style="position:absolute;inset:-30%;background:${au.css};opacity:.35;filter:blur(40px)"></div><div style="position:relative;display:grid;gap:8px"><div style="font-weight:600">${esc(r.name)}'s ${M} Wrapped ${YEAR} · ${esc(s.name)}</div><div class="huge">${f2(r.cwa)}</div><div style="font-weight:800;font-size:20px">${klass(r.cwa,s)}</div>
     <div class="gr"><div>Top course<b>${cn(top)} · ${esc(disp(top))}</b></div><div>Persona<b>${p[0]}</b></div><div>Top genre<b>${r.genres[0]?esc(r.genres[0].name):'–'}</b></div><div>Aura<b>${au.name}</b></div></div></div></div>
     <div class="fb a z" style="--d:.4s"><button id="dl" hidden>Save for WhatsApp status</button><button id="cp">Copy summary</button><button class="alt" id="bl">Blend with a friend</button><button class="alt" id="rp">Watch again</button></div>
-    <p class="a" id="fmsg" style="--d:.5s;font-weight:600">Screenshot it, post it, tag your course mates.</p><div class="a" style="--d:.7s;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">Wrapped by <span class="hkh" role="img" aria-label="HKH logo" style="height:34px"></span></div><textarea id="copyOut" class="z" aria-label="Summary text" readonly></textarea>`,
-    txt:`My ${s.name} ${M} Wrapped ${YEAR} 🎓\n${M}: ${f2(r.cwa)} (${klass(r.cwa,s)})\nTop course: ${top.code||top.title} (${disp(top)})\nPersona: ${p[0]}\nAura: ${au.name}\nCredit hours: ${r.C}${SITE?`\nMake yours: ${SITE}`:''}`});
+    <p class="a" id="fmsg" style="--d:.5s;font-weight:600">Screenshot it, post it, tag your course mates.</p><div class="a z" style="--d:.7s;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;font-weight:600"><a href="https://kuroihirohamada.github.io/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-height:44px">Wrapped by <span class="hkh" role="img" aria-label="HKH logo" style="height:34px"></span></a><a href="https://www.instagram.com/hkh.devs" target="_blank" rel="noopener" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Follow @hkh.devs</a></div><textarea id="copyOut" class="z" aria-label="Summary text" readonly></textarea>`,
+    txt:`My ${s.name} ${M} Wrapped ${YEAR} 🎓\n${M}: ${f2(r.cwa)} (${klass(r.cwa,s)})\nTop course: ${top.code||top.title} (${disp(top)})\nPersona: ${p[0]}\nAura: ${au.name}\nCredit hours: ${r.C}${SITE?`\nMake yours: ${SITE}`:''}\nBuilt by @hkh.devs`});
   return L}
 
 /* ---------- player ---------- */
