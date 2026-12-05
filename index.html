@@ -377,7 +377,7 @@ input.need{border:2px solid var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(
 .card{flex:none}.fb{display:grid;gap:8px}.fb button{padding:0 10px;font-size:15px;line-height:1.15}
 .fb2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px}
 .fb3{display:flex;justify-content:center;gap:4px 22px}.fb .fb3 button{background:transparent;color:inherit;min-height:36px;padding:0 4px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.soc[hidden]{display:none}
+#soc[hidden]{display:none}.soctip{font-size:13px!important;font-weight:600;margin:6px 0 0!important;opacity:.85;line-height:1.3}
 .soc img{display:none;width:24px;height:24px;object-fit:contain}.fb .soc button.ic{width:44px;min-height:44px;padding:0;display:grid;place-items:center;box-shadow:none;background:rgba(255,255,255,.55);border-radius:50%}.soc button.ic img{display:block}.soc button.ic span{display:none}
 .soc{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -26px;padding:0 26px}.soc::-webkit-scrollbar{display:none}
 .soc span{flex:none;font-size:13px;font-weight:700;opacity:.8;margin-right:2px}
@@ -872,7 +872,7 @@ function stories(r){const s=r.sys,n=s.grades.length,M=s.metric;
     <div class="cta">What's yours?<b>Get your Wrapped →</b>${esc(SITE||'kuroihirohamada.github.io/cwa-wrapped')}</div></div></div>
     <label class="tog a z" style="--d:.3s"><input type="checkbox" id="shw" ${SHOWSCORE?'checked':''}> Show my ${M} on the card</label>
     <div class="fb a z" style="--d:.4s"><div class="fb2"><button id="dl">Share image</button><button class="alt" id="more" aria-expanded="false" aria-controls="soc">More apps</button></div>
-      <div class="soc" id="soc" role="group" aria-label="Post to" hidden><button data-so="wa" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt=""><span>WhatsApp</span></button><button data-so="ig" aria-label="Instagram"><img src="icons/instagram.svg" alt=""><span>Instagram</span></button><button data-so="tt" aria-label="TikTok"><img src="icons/tiktok.svg" alt=""><span>TikTok</span></button><button data-so="sc" aria-label="Snapchat"><img src="icons/snapchat.svg" alt=""><span>Snapchat</span></button><button data-so="x" aria-label="X"><img src="icons/x.svg" alt=""><span>X</span></button><button data-so="fb" aria-label="Facebook"><img src="icons/facebook.svg" alt=""><span>Facebook</span></button><button data-so="tg" aria-label="Telegram"><img src="icons/telegram.svg" alt=""><span>Telegram</span></button></div>
+      <div id="soc" hidden><div class="soc" role="group" aria-label="Send the link to"><span>Send link</span><button data-so="wa" aria-label="WhatsApp"><img src="icons/whatsapp.svg" alt=""><span>WhatsApp</span></button><button data-so="x" aria-label="X"><img src="icons/x.svg" alt=""><span>X</span></button><button data-so="fb" aria-label="Facebook"><img src="icons/facebook.svg" alt=""><span>Facebook</span></button><button data-so="tg" aria-label="Telegram"><img src="icons/telegram.svg" alt=""><span>Telegram</span></button></div><p class="soctip" id="soctip"></p></div>
       <div class="fb3"><button id="cp">Copy text</button><button id="bl">Blend</button><button id="rp">Replay</button></div></div>
     <p class="a" id="fmsg" style="--d:.5s;font-weight:600">Post it and ask your course mates: what's yours?</p><div class="a z crd" style="--d:.7s;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;font-weight:600"><a href="https://kuroihirohamada.github.io/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-height:44px">Wrapped by <span class="hkh" role="img" aria-label="HKH logo" style="height:34px"></span></a><a href="https://www.instagram.com/hkh.devs" target="_blank" rel="noopener" style="color:inherit;min-height:44px;display:inline-flex;align-items:center">Follow @hkh.devs</a></div><textarea id="copyOut" class="z" aria-label="Summary text" readonly></textarea>`,
     topTxt,
@@ -1003,6 +1003,7 @@ function wireShare(s){const b=$('dl'),M=s.share.r.sys.metric,fname=`${M} Wrapped
   if(!CANFILES)b.textContent=DL||!(IOS||ONCLAUDE)?'Save image':'Get image';
   sc.querySelectorAll('.soc img').forEach(im=>{const ok=()=>im.parentNode&&im.parentNode.classList.add('ic'),bad=()=>im.remove();
     if(im.complete)im.naturalWidth?ok():bad();else{im.onload=ok;im.onerror=bad}});
+  $('soctip').textContent=CANFILES?'For Instagram, TikTok or Snapchat stories: tap Share image and pick the app.':'For Instagram, TikTok or Snapchat: save the image, then post it from your phone.';
   $('more').onclick=()=>{const so=$('soc'),open_=so.hidden;so.hidden=!open_;$('more').setAttribute('aria-expanded',String(open_));$('more').textContent=open_?'Less':'More apps'};
   b.onclick=()=>busy(b,async()=>{track('share/image');if(CANFILES){await shareFile();msg('Shared 🎉 Now ask your course mates: what\'s yours?')}else{const r=await save();if(r==='saved')msg('Saved! Post it to your status or story.')}});
   const APP={ig:'Instagram',tt:'TikTok',sc:'Snapchat'};
