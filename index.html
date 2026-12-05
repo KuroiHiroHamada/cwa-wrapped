@@ -4,6 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CWA Wrapped</title>
+<meta name="description" content="Turn your university results into a Wrapped-style story: your #1 course, subject genres, eras, aura, scholar persona and study twin. No sign-up. Your results stay on your phone.">
+<link rel="canonical" href="https://kuroihirohamada.github.io/cwa-wrapped/">
+<meta name="theme-color" content="#0b6b3a">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CWA Wrapped">
+<meta property="og:title" content="CWA Wrapped: your results, as a story">
+<meta property="og:description" content="Your #1 course, your eras, your aura, your persona. And your study twin. For KNUST, UG, UCC, UEW and Nigeria.">
+<meta property="og:url" content="https://kuroihirohamada.github.io/cwa-wrapped/">
+<meta property="og:image" content="https://kuroihirohamada.github.io/cwa-wrapped/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CWA Wrapped: your results, as a story">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CWA Wrapped: your results, as a story">
+<meta name="twitter:description" content="Your #1 course, your eras, your aura, your persona. And your study twin.">
+<meta name="twitter:image" content="https://kuroihirohamada.github.io/cwa-wrapped/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -28,6 +47,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.drop:focus-with
 </style>
 </head>
 <body>
+<noscript><p style="padding:20px;font:16px/1.5 sans-serif;background:#f6c400;color:#111;margin:0">CWA Wrapped needs JavaScript turned on to build your story.</p></noscript>
 <style>
 .hkh{display:inline-block;vertical-align:middle;aspect-ratio:452/480;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
 .byline{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-weight:600;font-size:14px;color:rgba(255,255,255,.88);text-decoration:none;vertical-align:middle}
@@ -260,7 +280,7 @@ input.need{border:2px solid var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(
     <div id="ftA"></div>
     <div id="ftB"></div>
     <div id="ftC"></div>
-    <div><b>Built by HKH</b><br><a href="https://kuroihirohamada.github.io/" target="_blank" rel="noopener" style="color:inherit">kuroihirohamada.github.io</a> · @hkh.devs on <a href="https://www.instagram.com/hkh.devs" target="_blank" rel="noopener" style="color:inherit">Instagram</a> & <a href="https://www.tiktok.com/@hkh.devs" target="_blank" rel="noopener" style="color:inherit">TikTok</a> · <a href="#privacy" class="privLink" style="color:inherit;font-weight:700">Privacy</a>
+    <div><b>Built by HKH</b><br><a href="https://kuroihirohamada.github.io/" target="_blank" rel="noopener" style="color:inherit">kuroihirohamada.github.io</a> · @hkh.devs on <a href="https://www.instagram.com/hkh.devs" target="_blank" rel="noopener" style="color:inherit">Instagram</a> & <a href="https://www.tiktok.com/@hkh.devs" target="_blank" rel="noopener" style="color:inherit">TikTok</a> · <a href="#privacy" class="privLink" style="color:inherit;font-weight:700">Privacy</a> · <a href="#terms" style="color:inherit;font-weight:700">Terms</a>
     <p style="margin:10px 0 0">Not affiliated with Spotify or with any university. Results are for fun and aren't official transcripts.</p><a href="https://www.linkedin.com/in/hkh-devs" target="_blank" rel="noopener" style="color:inherit">LinkedIn</a></div>
   </div>
 </footer>
@@ -269,7 +289,7 @@ input.need{border:2px solid var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(
 <div id="priv" class="privov" hidden role="dialog" aria-modal="true" aria-labelledby="privH">
  <div class="privbox">
   <button class="cls-x" id="privX" aria-label="Close privacy notice" style="position:sticky;top:0;float:right;color:var(--ink)">×</button>
-  <h2 id="privH">Privacy notice</h2>
+  <h2 id="privH">Privacy notice</h2><p style="margin:2px 0 0"><a href="#terms" id="toTerms">Jump to terms of use ↓</a></p>
   <p class="mut">Last updated 5 December 2026</p>
   <h3>The short version</h3>
   <p>Your results stay on your phone. Nothing about you leaves your device unless you choose to join <b>Twins</b>, and even then we save an anonymous summary, never your name, scores or results slip.</p>
@@ -302,6 +322,17 @@ input.need{border:2px solid var(--y);box-shadow:0 0 0 4px color-mix(in srgb,var(
   <p class="mut" id="privMsg" role="status"></p>
   <h3>Changes</h3>
   <p>If this notice changes, the date at the top will change too.</p>
+  <h2 id="terms" style="margin-top:34px">Terms of use</h2>
+  <p class="mut">Last updated 5 December 2026</p>
+  <ul>
+   <li><b>Just for fun.</b> CWA Wrapped is not an official transcript. Its numbers can differ from your school's official figures, so always check with your school before relying on them.</li>
+   <li><b>Your own results only.</b> Only enter or upload your own results. You're responsible for what you share.</li>
+   <li><b>Course lists</b> come from public department pages and may be out of date. You can edit any course.</li>
+   <li><b>Twins</b> is for people aged 18 or older. Don't create fake or repeated entries. Entries that misuse Twins may be removed.</li>
+   <li><b>No guarantees.</b> The site is free and provided as it is. Features may change, pause or stop at any time, and we aren't liable for decisions made using it.</li>
+   <li><b>Not affiliated</b> with Spotify or with any university. School names belong to their owners and are used only to describe which grading system you picked.</li>
+   <li>These terms are governed by the laws of Ghana. Questions: DM <a href="https://ig.me/m/hkh.devs" target="_blank" rel="noopener">@hkh.devs</a>.</li>
+  </ul>
  </div>
 </div>
 <style>
@@ -684,12 +715,13 @@ $('pkList').addEventListener('click',e=>{const a=e.target.dataset.pxadd,d=e.targ
   else if(d){const[k,j]=d.split('|');data.pick.x[k].splice(+j,1);renderSems()}});
 $('demo').addEventListener('click',()=>$('playDemo').click());$('demo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('playDemo').click()}});
 function openPriv(){const p=$('priv');p.querySelectorAll('.privM').forEach(x=>x.textContent=sysOf(data).metric);$('privMsg').textContent='';p.hidden=false;$('privX').focus()}
-function closePriv(){$('priv').hidden=true;if(location.hash==='#privacy')history.replaceState(null,'',location.pathname+location.search)}
+function closePriv(){$('priv').hidden=true;if(location.hash==='#privacy'||location.hash==='#terms')history.replaceState(null,'',location.pathname+location.search)}
 function wirePriv(){$('privX').onclick=closePriv;$('priv').onclick=e=>{if(e.target.id==='priv')closePriv()};
   $('privTw').hidden=!TW_ON();$('privTw').onclick=async()=>{const me=twGet();if(!me){$('privMsg').textContent='This device isn\'t in Twins, so there\'s nothing to remove.';return}
     try{await twRPC('twin_leave',{p_id:me.id,p_tok:me.tok});twSet(null);track('twins/leave');$('privMsg').textContent='Done. Your Twins entry was deleted.'}catch(e){$('privMsg').textContent='Couldn\'t reach Twins right now. Try again later.'}};
   $('privClr').onclick=()=>{if(!confirm('Clear your saved results from this device?'))return;try{localStorage.removeItem('cwaWrapped')}catch(e){}data=fresh(data.uni);renderSems();$('privMsg').textContent='Cleared. Your results are no longer saved on this device.'+(twGet()?' Your Twins entry is separate: use the button above to remove it.':'')}}
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="#privacy"]');if(a){e.preventDefault();openPriv()}});
+function openTerms(){openPriv();setTimeout(()=>$('terms').scrollIntoView({block:'start'}),30)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#privacy"],a[href="#terms"]');if(!a)return;e.preventDefault();a.getAttribute('href')==='#terms'?($('priv').hidden?openTerms():$('terms').scrollIntoView({behavior:'smooth',block:'start'})):openPriv()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('priv').hidden)closePriv()});
 
 $('notListed').addEventListener('click',()=>track('request/not-listed'));
@@ -718,7 +750,10 @@ let pdfReady=null,ocrReady=null;
 const ONCLAUDE=!!window.claude;
 /* ---------- Analytics (optional): your GoatCounter code, e.g. 'cwawrapped' for cwawrapped.goatcounter.com ---------- */
 const GOAT='cwawrapped';
-const TQ=[];function track(ev){try{if(!GOAT||ONCLAUDE)return;const g=window.goatcounter;if(g&&g.count)g.count({path:ev,title:ev,event:true});else TQ.push(ev)}catch(e){}}
+const TQ=[];
+{let n=0;const seen=new Set(),rep=m=>{try{const k=String(m||'unknown').toLowerCase().replace(/https?:\/\/\S+/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'unknown';if(seen.has(k)||n>=5)return;seen.add(k);n++;track('error/'+k)}catch(e){}};
+  window.addEventListener('error',e=>{if(e&&e.message)rep(e.message)});window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;if(r&&/twins|Failed to fetch|NetworkError|AbortError/i.test(String(r&&r.message||r)))return;rep(r&&r.message||r)})}
+function track(ev){try{if(!GOAT||ONCLAUDE)return;const g=window.goatcounter;if(g&&g.count)g.count({path:ev,title:ev,event:true});else TQ.push(ev)}catch(e){}}
 if(GOAT&&!ONCLAUDE){const sc_=document.createElement('script');sc_.async=true;sc_.src='https://gc.zgo.at/count.js';sc_.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;
   sc_.onload=()=>{const t=setInterval(()=>{if(window.goatcounter&&goatcounter.count){clearInterval(t);TQ.splice(0).forEach(track)}},300);setTimeout(()=>clearInterval(t),10000)};document.head.appendChild(sc_)}
 /* ---------- Twins (optional): paste your Supabase Project URL and anon public key ---------- */
@@ -1109,7 +1144,8 @@ document.addEventListener('keydown',e=>{if(!$('ov').classList.contains('on'))ret
 if(TW_ON())$('privTag').textContent='No sign-up. Nothing uploaded unless you join Twins.';
 if(ONCLAUDE)$('privTag').textContent='Preview copy: slips uploaded here are read by Claude. Share the GitHub link instead.';
 $('playDemo').onclick=()=>open({...DEMO,uni:data.uni});$('play').onclick=()=>open(data);$('goEdit').onclick=()=>$('editor').scrollIntoView({behavior:'smooth'});
-wirePriv();if(location.hash==='#privacy')setTimeout(openPriv,50);
+wirePriv();if(location.hash==='#privacy')setTimeout(openPriv,50);else if(location.hash==='#terms')setTimeout(openTerms,50);
+window.addEventListener('hashchange',()=>{if(location.hash==='#privacy')openPriv();else if(location.hash==='#terms')openTerms()});
 renderSems();
 }
 </script>
