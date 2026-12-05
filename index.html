@@ -641,7 +641,7 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 let pdfReady=null,ocrReady=null;
 const ONCLAUDE=!!window.claude;
 /* ---------- Analytics (optional): your GoatCounter code, e.g. 'cwawrapped' for cwawrapped.goatcounter.com ---------- */
-const GOAT='';
+const GOAT='cwawrapped';
 const TQ=[];function track(ev){try{if(!GOAT||ONCLAUDE)return;const g=window.goatcounter;if(g&&g.count)g.count({path:ev,title:ev,event:true});else TQ.push(ev)}catch(e){}}
 if(GOAT&&!ONCLAUDE){const sc_=document.createElement('script');sc_.async=true;sc_.src='https://gc.zgo.at/count.js';sc_.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;
   sc_.onload=()=>{const t=setInterval(()=>{if(window.goatcounter&&goatcounter.count){clearInterval(t);TQ.splice(0).forEach(track)}},300);setTimeout(()=>clearInterval(t),10000)};document.head.appendChild(sc_)}
